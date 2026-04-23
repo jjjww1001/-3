@@ -1,0 +1,240 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>MODERN SHOP</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: #f7f7f7;
+}
+
+/* 헤더 */
+header {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.cart-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* 히어로 */
+.hero {
+  height: 280px;
+  background: url("https://images.unsplash.com/photo-1521334884684-d80222895322") center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* 상품 */
+.container {
+  padding: 40px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.25s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 15px;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.price {
+  margin: 5px 0 10px;
+  color: #555;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* 장바구니 */
+.cart {
+  position: fixed;
+  right: -350px;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  transition: 0.3s;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+}
+
+.cart.open {
+  right: 0;
+}
+
+.item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.total {
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MODERN SHOP</div>
+  <button class="cart-btn" onclick="toggleCart()">CART 🛒</button>
+</header>
+
+<div class="hero">
+  NEW SEASON COLLECTION
+</div>
+
+<div class="container">
+  <div class="products" id="products"></div>
+</div>
+
+<div class="cart" id="cart">
+  <h3>장바구니</h3>
+  <div id="cart-items"></div>
+  <div class="total" id="total"></div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 1,
+    name: "Minimal T-Shirt",
+    price: 19000,
+    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+  },
+  {
+    id: 2,
+    name: "Wide Pants",
+    price: 39000,
+    img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a"
+  },
+  {
+    id: 3,
+    name: "Sneakers",
+    price: 69000,
+    img: "https://images.unsplash.com/photo-1528701800489-20be3c3ea8c5"
+  },
+  {
+    id: 4,
+    name: "Cap",
+    price: 15000,
+    img: "https://images.unsplash.com/photo-1520975916090-3105956dac38"
+  }
+];
+
+const productBox = document.getElementById("products");
+const cartBox = document.getElementById("cart-items");
+const totalBox = document.getElementById("total");
+
+function renderProducts() {
+  products.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <img src="${p.img}">
+      <div class="info">
+        <div class="name">${p.name}</div>
+        <div class="price">${p.price.toLocaleString()}원</div>
+        <button onclick="add(${p.id})">Add to Cart</button>
+      </div>
+    `;
+    productBox.appendChild(div);
+  });
+}
+
+function add(id) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(id);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function renderCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cartBox.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(id => {
+    const item = products.find(p => p.id === id);
+    total += item.price;
+
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = `${item.name} - ${item.price.toLocaleString()}원`;
+    cartBox.appendChild(div);
+  });
+
+  totalBox.textContent = "TOTAL: " + total.toLocaleString() + "원";
+}
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("open");
+  renderCart();
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
+```
